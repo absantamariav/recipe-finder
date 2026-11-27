@@ -1,0 +1,1 @@
+export const selectCategorias = document.querySelector('#categorias');
