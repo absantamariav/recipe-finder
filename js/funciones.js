@@ -1,4 +1,5 @@
 import { ui } from "./variables.js";
+import { resultado } from "./selectores.js";
 
 export function obtenerCategorias() {
     const url = 'https://www.themealdb.com/api/json/v1/1/categories.php';
@@ -43,4 +44,17 @@ export function eliminarFavorito(idMeal) {
 export function existeFavorito(idMeal) {
     const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
     return favoritos.some(favorito => favorito.idMeal === idMeal);
+}
+
+export function obtenerFavoritos() {
+    const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+    if (favoritos.length) {
+        ui.mostrarRecetas(favoritos);
+        return
+    } else {
+        const noFavoritos = document.createElement('P');
+        noFavoritos.textContent = 'No Hay Favoritos Aún';
+        noFavoritos.classList.add('fs-4', 'text-center', 'font-bold', 'mr-5');
+        resultado.appendChild(noFavoritos);
+    }
 }
