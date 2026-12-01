@@ -1,5 +1,5 @@
 import { selectCategorias, resultado } from "./selectores.js";
-import { seleccionarReceta } from "./funciones.js";
+import { seleccionarReceta, agregarFavorito, existeFavorito, eliminarFavorito } from "./funciones.js";
 import { modal } from "./variables.js";
 
 export default class UI {
@@ -62,6 +62,7 @@ export default class UI {
     }
 
     mostrarRecetaModal(receta) {
+        // Mostrar imagen y receta
         const { idMeal, strInstructions, strMeal, strMealThumb } = receta;
         const modalTitle = document.querySelector('.modal .modal-title');
         const modalBody = document.querySelector('.modal .modal-body');
@@ -112,7 +113,45 @@ export default class UI {
 
         modalBody.appendChild(listGroup);
 
+        // Mostrar ventana modal bootstrap
         modal.show();
+
+        // Crear botones de ventana modal
+        const modalFooter = document.querySelector('.modal-footer')
+        this.limpiarHTML(modalFooter)
+
+        const btnFavorito = document.createElement('BUTTON');
+        btnFavorito.classList.add('btn', 'btn-danger', 'col');
+        btnFavorito.textContent = existeFavorito(idMeal) ? 'Eliminar Favorito' : 'Guardar Favorito';
+        btnFavorito.onclick = () => {
+            if (existeFavorito(idMeal)) {
+                eliminarFavorito(idMeal);
+                btnFavorito.textContent = 'Guardar Favorito';
+                this.mostrarToast('Eliminado Correctamente');
+            } else {
+                agregarFavorito({ idMeal, strMeal, strMealThumb });
+                btnFavorito.textContent = 'Eliminar Favorito';
+                this.mostrarToast('Agregado Correctamente');
+            }
+        }
+
+        const btnCerrarModal = document.createElement('BUTTON');
+        btnCerrarModal.classList.add('btn', 'btn-secondary', 'col');
+        btnCerrarModal.textContent = 'Cerrar';
+        btnCerrarModal.onclick = function () {
+            modal.hide()
+        }
+
+        modalFooter.appendChild(btnFavorito);
+        modalFooter.appendChild(btnCerrarModal);
+    }
+
+    mostrarToast(mensaje) {
+        const toastDiv = document.querySelector('#toast');
+        const toastBody = document.querySelector('.toast-body');
+        const toast = new bootstrap.Toast(toastDiv);
+        toastBody.textContent = mensaje;
+        toast.show();
     }
 
     limpiarHTML(selector) {

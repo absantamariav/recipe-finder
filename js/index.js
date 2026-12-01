@@ -4,7 +4,8 @@ import { seleccionarCategoria, obtenerCategorias } from "./funciones.js";
 document.addEventListener('DOMContentLoaded', iniciarApp);
 
 function iniciarApp() {
-
-    selectCategorias.addEventListener('change', seleccionarCategoria);
-    obtenerCategorias();
+    if (selectCategorias) {
+        selectCategorias.addEventListener('change', seleccionarCategoria);
+        obtenerCategorias();
+    }
 }

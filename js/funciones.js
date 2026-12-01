@@ -22,3 +22,25 @@ export function seleccionarReceta(idMeal) {
         .then(respuesta => respuesta.json())
         .then(resultado => ui.mostrarRecetaModal(resultado.meals[0]))
 }
+
+export function agregarFavorito(receta) {
+    const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+    const existe = favoritos.some(favorito => favorito.idMeal === receta.idMeal);
+
+    if (!existe) {
+        favoritos.push(receta);
+        localStorage.setItem('favoritos', JSON.stringify(favoritos));
+        // (...favoritos, receta); lo mismo.
+    }
+}
+
+export function eliminarFavorito(idMeal) {
+    const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+    const nuevosFavoritos = favoritos.filter(favorito => favorito.idMeal !== idMeal);
+    localStorage.setItem('favoritos', JSON.stringify(nuevosFavoritos));
+}
+
+export function existeFavorito(idMeal) {
+    const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+    return favoritos.some(favorito => favorito.idMeal === idMeal);
+}
