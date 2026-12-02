@@ -1,5 +1,4 @@
 import { selectCategorias, resultado } from "./selectores.js";
-import { seleccionarReceta, agregarFavorito, existeFavorito, eliminarFavorito } from "./funciones.js";
 import { modal } from "./variables.js";
 
 export default class UI {
@@ -13,7 +12,7 @@ export default class UI {
         })
     }
 
-    mostrarRecetas(recetas) {
+    mostrarRecetas(recetas, seleccionarReceta) {
         this.limpiarHTML(resultado);
 
         const heading = document.createElement('H2');
@@ -61,7 +60,7 @@ export default class UI {
         })
     }
 
-    mostrarRecetaModal(receta) {
+    mostrarRecetaModal(receta, existeFavorito, eliminarFavorito, agregarFavorito) {
         // Mostrar imagen y receta
         const { idMeal, strInstructions, strMeal, strMealThumb } = receta;
         const modalTitle = document.querySelector('.modal .modal-title');

@@ -14,14 +14,14 @@ export function seleccionarCategoria(e) {
 
     fetch(url)
         .then(respuesta => respuesta.json())
-        .then(resultado => ui.mostrarRecetas(resultado.meals))
+        .then(resultado => ui.mostrarRecetas(resultado.meals, seleccionarReceta))
 }
 
 export function seleccionarReceta(idMeal) {
     const url = `https://themealdb.com/api/json/v1/1/lookup.php?i=${idMeal}`
     fetch(url)
         .then(respuesta => respuesta.json())
-        .then(resultado => ui.mostrarRecetaModal(resultado.meals[0]))
+        .then(resultado => ui.mostrarRecetaModal(resultado.meals[0], existeFavorito, eliminarFavorito, agregarFavorito))
 }
 
 export function agregarFavorito(receta) {
@@ -49,7 +49,7 @@ export function existeFavorito(idMeal) {
 export function obtenerFavoritos() {
     const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
     if (favoritos.length) {
-        ui.mostrarRecetas(favoritos);
+        ui.mostrarRecetas(favoritos, seleccionarReceta);
         return
     } else {
         const noFavoritos = document.createElement('P');
